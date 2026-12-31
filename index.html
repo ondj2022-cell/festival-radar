@@ -1,0 +1,72 @@
+<!doctype html><html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/styles.css">
+<script>(function(){try{var s=localStorage.getItem('festivalRadar.theme');var d=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=s||(d?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}})();</script>
+<title>축제레이더 — 지역 축제·무료 전시·공연 일정 레이더</title>
+<meta name="description" content="전국 지역 축제와 무료 행사를 마감 임박순으로. 화천 산천어축제, 평창송어축제, 서울빛초롱축제 등 2027년 1월 겨울축제 일정·요금·장소를 출처와 함께 확인하세요.">
+<meta name="robots" content="index,follow"><meta name="theme-color" content="#7c3aed">
+<link rel="canonical" href="https://ondj2022-cell.github.io/festival-radar/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="축제레이더"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="축제레이더 — 지역 축제·무료 행사 일정"><meta property="og:description" content="마감 임박순으로 보는 전국 축제·행사 일정, 요금, 장소, 출처.">
+<meta property="og:url" content="https://ondj2022-cell.github.io/festival-radar/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"축제레이더","url":"https://ondj2022-cell.github.io/festival-radar/","inLanguage":"ko-KR"}</script>
+</head><body><header class="site-header"><div class="container header-inner">
+<a class="brand" href="index.html" aria-label="축제레이더 홈"><span class="brand-mark" aria-hidden="true">🎪</span><span class="brand-name">축제레이더</span><span class="brand-en">FESTIVAL RADAR</span></a>
+<nav class="main-nav" aria-label="주요 메뉴"><a href="index.html#events">행사 목록</a><a href="index.html#guide">방문 가이드</a><a href="about.html">소개</a><a href="contact.html">제보·문의</a></nav>
+<button type="button" class="icon-btn" id="themeToggle" aria-label="다크 모드로 전환" aria-pressed="false">🌙</button></div>
+<nav class="tab-bar" aria-label="레이더 사이트 전환"><div class="container tab-inner"><a class="tab" href="https://ondj2022-cell.github.io/price-radar/">가격레이더</a>
+<a class="tab" href="https://ondj2022-cell.github.io/grant-radar/">지원레이더</a>
+<a class="tab" href="https://ondj2022-cell.github.io/deuktem-note/">득템노트</a>
+<a class="tab" href="https://ondj2022-cell.github.io/cheongyak-radar/">청약레이더</a>
+<a class="tab" href="https://ondj2022-cell.github.io/loan-radar/">대출레이더</a>
+<a class="tab" href="https://ondj2022-cell.github.io/alba-radar/">알바레이더</a>
+<a class="tab" href="https://ondj2022-cell.github.io/exam-radar/">시험레이더</a>
+<a class="tab is-active" href="https://ondj2022-cell.github.io/festival-radar/" aria-current="page">축제레이더</a></div></nav></header><main>
+<section class="hero"><div class="container">
+<p class="eyebrow"><span class="live-dot"></span> <span id="updatedAt">2027년 1월 1일 기준 업데이트</span></p>
+<h1>이번 주말, 어디 축제 갈까?<br><span class="hl">마감 임박순으로 골라드립니다</span></h1>
+<p class="hero-desc">지역 축제와 무료 행사를 한곳에서. 기간·요금·장소와 함께 출처와 확인 날짜를 붙여, 헛걸음 없이 계획할 수 있게 정리했습니다.</p>
+<div class="stats" id="heroStats" aria-label="행사 통계"></div>
+</div></section>
+<div class="container"><div class="ad-slot" data-ad-slot="TOP_BANNER" aria-label="광고">광고 영역</div></div>
+<section class="container" id="events"><div class="section-head"><h2>🎪 축제·행사 전체</h2>
+<p>지역·종류 필터, 검색, 마감 임박순 정렬로 골라보세요. ♥로 찜한 행사만 따로 볼 수 있습니다.</p></div>
+<div class="toolbar" role="search">
+<label class="search-box"><span aria-hidden="true">🔍</span><input id="searchInput" type="search" placeholder="축제 이름·지역·장소 검색" aria-label="행사 검색"></label>
+<select id="regionFilter" aria-label="지역 필터"><option value="">전체 지역</option></select>
+<select id="categoryFilter" aria-label="종류 필터"><option value="">전체 종류</option></select>
+<select id="sortSelect" aria-label="정렬"><option value="deadline">마감 임박순</option><option value="start">개막 빠른순</option><option value="name">이름순</option></select>
+<label class="check"><input type="checkbox" id="freeOnly"> 무료만</label>
+<label class="check"><input type="checkbox" id="favOnly"> ♥ 찜만</label>
+</div>
+<p class="result-count" id="resultCount" role="status"></p>
+<div class="grid" id="eventGrid"></div>
+<p class="empty" id="emptyState" hidden>조건에 맞는 행사가 없습니다. 필터를 바꿔보세요.</p>
+</section>
+<section class="container"><aside class="coupang-box" aria-label="쿠팡 파트너스 추천">
+<h2>🧤 겨울 축제 준비물 추천</h2><p>얼음낚시·눈축제 가기 전, 핫팩·방한장갑·아이젠을 미리 챙기세요.</p>
+<div class="coupang-links">
+<a rel="nofollow sponsored noopener" target="_blank" href="https://www.coupang.com/np/search?component=&amp;q=%ED%95%AB%ED%8C%A9&amp;channel=user&amp;lptag=AF9746612">핫팩 보러가기</a>
+<a rel="nofollow sponsored noopener" target="_blank" href="https://www.coupang.com/np/search?component=&amp;q=%EB%B0%A9%ED%95%9C%EC%9E%A5%EA%B0%91&amp;channel=user&amp;lptag=AF9746612">방한장갑 보러가기</a>
+<a rel="nofollow sponsored noopener" target="_blank" href="https://www.coupang.com/np/search?component=&amp;q=%EC%95%84%EC%9D%B4%EC%A0%A0&amp;channel=user&amp;lptag=AF9746612">아이젠 보러가기</a>
+</div><p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></aside></section>
+<section class="container" id="guide"><div class="section-head"><h2>🧭 방문 전 체크 가이드</h2></div>
+<div class="guide-grid">
+<article class="guide-card"><h3>얼음축제는 결빙 확인이 먼저</h3><p>산천어·송어·빙어 등 얼음낚시 축제는 얼음 두께에 따라 개막 연기나 일부 체험 중단이 생깁니다. 출발 전날 공식 공지를 확인하세요.</p></article>
+<article class="guide-card"><h3>요금의 ‘환급’ 구조 보기</h3><p>여러 축제가 입장료 일부를 지역 상품권으로 돌려줍니다. 상품권 사용처가 축제장 안인지 밖인지 카드 설명에서 확인하세요.</p></article>
+<article class="guide-card"><h3>무료 행사도 체험은 유료일 수 있음</h3><p>입장 무료 축제라도 먹거리·체험은 따로 결제하는 경우가 많습니다. ‘일부 유료’ 표기를 확인하세요.</p></article>
+</div></section>
+<section class="container" id="faq"><div class="section-head"><h2>자주 묻는 질문</h2></div>
+<details><summary>일정과 요금은 실시간인가요?</summary><p>아닙니다. 각 카드에 적힌 확인 날짜(2027-01-01) 기준이며, 주최 측 사정과 기상에 따라 바뀔 수 있습니다. 출발 전 출처 링크의 공식 안내를 확인하세요.</p></details>
+<details><summary>마감 지난 행사는 왜 없나요?</summary><p>2027-01-01 이후에 끝나는 행사만 수록합니다. 종료된 행사는 목록에서 제외합니다.</p></details>
+<details><summary>찜한 행사는 어디에 저장되나요?</summary><p>브라우저 로컬 저장소에만 저장되며 서버로 전송되지 않습니다.</p></details>
+<details><summary>광고·제휴 고지는 무엇인가요?</summary><p>쿠팡 파트너스 추천 박스를 통해 구매하시면 일정액의 수수료를 제공받습니다. 광고 영역은 Google AdSense 게재 예정 자리입니다.</p></details>
+</section>
+<div class="container"><div class="ad-slot" data-ad-slot="BOTTOM" aria-label="광고">광고 영역</div></div>
+</main><footer class="site-footer"><div class="container">
+<p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+<nav class="footer-nav" aria-label="정책 메뉴"><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a><a href="contact.html">문의</a></nav>
+<p>축제레이더 · 행사 일정과 요금은 주최 측 사정·기상에 따라 바뀔 수 있습니다. 출발 전 각 카드의 출처(공식 안내)를 꼭 확인하세요.</p>
+<p>© <span id="year"></span> 축제레이더</p></div></footer>
+<script src="config.js"></script><script src="assets/app.js"></script></body></html>
