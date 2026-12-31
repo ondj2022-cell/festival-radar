@@ -25,7 +25,7 @@ function render(){
     if(cat&&e.category!==cat)return false;
     if(freeOnly&&!e.free)return false;
     if(favOnly&&!favs.has(e.id))return false;
-    if(q&&((e.title+" "+e.area+" "+e.place+" "+e.category).toLowerCase().indexOf(q)<0))return false;
+    if(q&&((e.title+" "+e.area+" "+e.place+" "+e.category+" "+(e.desc||"")).toLowerCase().indexOf(q)<0))return false;
     return true;
   });
   list.sort(function(a,b){
@@ -64,7 +64,7 @@ if($("eventGrid")){
     events=data.events||[];
     var up=$("updatedAt"); if(up&&data.updatedAt)up.textContent=data.updatedAt+" 기준 업데이트";
     fillSelect("regionFilter",[...new Set(events.map(function(e){return e.region}))]);
-    fillSelect("categoryFilter",[...new Set(events.map(function(e){return e.category}))]);
+    var cats=[...new Set(events.map(function(e){return e.category}))]; if(cats.indexOf("대학축제")<0)cats.push("대학축제"); fillSelect("categoryFilter",cats);
     var live=events.filter(function(e){return daysUntil(e.end)>=0});
     var free=live.filter(function(e){return e.free}).length;
     var soon=live.filter(function(e){return daysUntil(e.end)<=14}).length;
