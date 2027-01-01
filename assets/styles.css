@@ -54,3 +54,27 @@ summary{font-weight:800;cursor:pointer}
 /* 광고 미설정 시 빈 박스 숨김 · 파트너스 고지 가독성 */
 .ad-slot[hidden],.adslot[hidden]{display:none!important}
 .partners-disclosure{font-size:15px;color:var(--text);font-weight:600;line-height:1.65}
+
+/* 오늘 정보·공유·모바일 보강 (2027-01-01) */
+.today-strip{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-top:16px}
+.today-strip-title{margin:0;font-size:16px}.today-strip-picks{margin:6px 0 0;color:var(--muted);font-size:14px}
+.today-strip-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.chip-btn{min-height:44px;padding:9px 14px;border-radius:999px;border:1px solid var(--border);background:var(--chip);color:var(--text);font-weight:800;cursor:pointer;font-size:14px}
+.chip-btn[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.share-row{margin:12px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn-ghost{background:var(--surface);color:var(--accent)!important;border:1px solid var(--accent);cursor:pointer;font-size:15px}
+.share-status{color:var(--muted);font-size:14px;font-weight:700}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.card-actions .btn{flex:1 1 auto;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
+.guide-grid{grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}
+.card h3,.card p{overflow-wrap:anywhere}
+.fav-btn{min-width:44px;min-height:44px}
+@media(max-width:640px){
+  .search-box input,select{font-size:16px}
+  .toolbar>*{flex:1 1 100%}.toolbar .check{flex:1 1 40%;min-height:44px}
+  select{min-height:44px;width:100%}
+  .stat{flex:1 1 40%;min-width:0}
+  .tab{padding:10px 14px}
+  .coupang-links a{min-height:44px;display:inline-flex;align-items:center}
+  .today-strip-actions .chip-btn{flex:1 1 45%}
+}
