@@ -19,6 +19,16 @@ function today0(){var t=new Date();t.setHours(0,0,0,0);return t}
 function isoOf(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function weekendRange(){var t=today0();var dow=t.getDay();var sat=new Date(t);sat.setDate(t.getDate()+((6-dow+7)%7));var sun=new Date(sat);sun.setDate(sat.getDate()+1);if(dow===0){sun=new Date(t);sat=new Date(t);sat.setDate(t.getDate()-1)}return{sat:isoOf(sat),sun:isoOf(sun)}}
 function shareText(title,text,url,statusEl){function done(msg){if(statusEl)statusEl.textContent=msg}if(navigator.share){navigator.share({title:title,text:text,url:url}).then(function(){done("공유했어요")}).catch(function(){})}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text+" "+url).then(function(){done("링크가 복사됐어요")}).catch(function(){done("복사에 실패했어요. 주소창 링크를 복사해 주세요")})}else{done("주소창 링크를 복사해 주세요")}}
+
+/* CP2027 쿠팡 파트너스 (인피드: 카드 12개마다 1개, 최대 3개) */
+var CP_DISC="이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
+var CP_SETS=[["🧤 겨울 축제 준비물 추천", [["🔥", "핫팩", "손·주머니 보온", "핫팩"], ["🧤", "방한장갑", "얼음낚시 필수", "방한장갑"], ["🔋", "보조배터리", "사진·지도 배터리", "보조배터리"], ["🥾", "아이젠", "빙판길 미끄럼 방지", "아이젠"]]], ["🎒 축제 나들이 준비물", [["🧺", "돗자리", "앉아서 쉬기", "돗자리"], ["☔", "우비", "비·눈 오는 날", "우비"], ["👢", "방수 신발커버", "눈길·물웅덩이", "방수 신발커버"], ["🍵", "보온병", "따뜻한 음료", "보온병"]]], ["🧳 여행 편의템 추천", [["👝", "여행용 파우치", "짐 정리·수납", "여행용 파우치"], ["🧣", "넥워머", "목·얼굴 방한", "넥워머"], ["♨️", "휴대용 손난로", "충전식 손난로", "휴대용 손난로"], ["🪑", "접이식 의자", "줄 서기·휴식", "접이식 의자"]]]];
+function cpUrl(q){return "https://www.coupang.com/np/search?q="+encodeURIComponent(q)+"&lptag=AF9746612"}
+function cpItemsHtml(items){return items.map(function(it){return '<a class="cp-item" target="_blank" rel="noopener sponsored" href="'+cpUrl(it[3])+'"><span class="cp-emoji" aria-hidden="true">'+it[0]+'</span><b>'+esc(it[1])+'</b><span>'+esc(it[2])+'</span><span class="cp-go">쿠팡에서 보기 ↗</span></a>'}).join("")}
+function cpBoxHtml(title,items,cls){return '<aside class="'+(cls||"cp-infeed")+'" aria-label="광고 · 쿠팡 파트너스 추천"><div class="cp-head"><span class="cp-badge">광고</span><h3>'+esc(title)+'</h3></div><div class="cp-grid">'+cpItemsHtml(items)+'</div><p class="cp-disclosure partners-disclosure">'+CP_DISC+'</p></aside>'}
+function cpInfeed(idx){var s=CP_SETS[idx%CP_SETS.length];return cpBoxHtml(s[0],s[1])}
+function withInfeed(cards){var out=[],n=0;cards.forEach(function(c,i){out.push(c);if((i+1)%12===0&&n<3){out.push(cpInfeed(n));n++}});return out.join("")}
+
 function render(){
   var grid=$("eventGrid"); if(!grid)return;
   var q=($("searchInput").value||"").trim().toLowerCase();
@@ -43,7 +53,7 @@ function render(){
   });
   $("resultCount").textContent=list.length+"개 행사";
   $("emptyState").hidden=list.length>0;
-  grid.innerHTML=list.map(function(e){
+  grid.innerHTML=withInfeed(list.map(function(e){
     var dEnd=daysUntil(e.end), dStart=daysUntil(e.start);
     var dday=dStart>0?("개막 D-"+dStart):(dEnd===0?"오늘 마감":"진행 중 · 마감 D-"+dEnd);
     var fav=favs.has(e.id);
@@ -55,7 +65,7 @@ function render(){
     (e.note?'<p class="note">⚠️ '+esc(e.note)+"</p>":"")+
     '<p class="source">출처: <a href="'+esc(e.sourceUrl)+'" target="_blank" rel="noopener">'+esc(e.sourceName)+"</a> · 확인 "+esc(e.checked)+"</p>"+
     '<div class="card-actions"><a class="btn" href="'+esc(e.sourceUrl)+'" target="_blank" rel="noopener">공식 안내 확인하기</a><button type="button" class="btn btn-ghost" data-share="'+esc(e.id)+'">공유·복사</button></div></article>';
-  }).join("");
+  }));
 }
 document.addEventListener("click",function(ev){
   var sh=ev.target.closest?ev.target.closest("[data-share]"):null;
