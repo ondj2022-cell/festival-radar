@@ -78,3 +78,19 @@ summary{font-weight:800;cursor:pointer}
   .coupang-links a{min-height:44px;display:inline-flex;align-items:center}
   .today-strip-actions .chip-btn{flex:1 1 45%}
 }
+
+/* CP2027 쿠팡 파트너스 인피드·추천 그리드 */
+.cp-box,.cp-infeed{background:var(--surface,#fff);border:1px solid var(--border,#e2e8f0);border-radius:16px;padding:18px;margin-top:22px;color:inherit}
+.cp-infeed{margin-top:0;border-color:#f0b429;background:linear-gradient(180deg,rgba(240,180,41,.10),transparent 55%),var(--surface,#fff);display:flex;flex-direction:column}
+.cp-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cp-head h2,.cp-head h3,.cp-head h4{margin:0;font-size:18px}
+.cp-badge{display:inline-block;background:#f59e0b;color:#1c1200;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px}
+.cp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.cp-item{display:flex;flex-direction:column;gap:3px;padding:14px;border:1px solid var(--border,#e2e8f0);border-radius:12px;text-decoration:none;color:inherit;background:var(--surface2,var(--chip,#f8fafc));min-height:44px}
+.cp-item:hover{border-color:#f0b429}.cp-emoji{font-size:22px}.cp-item span{font-size:13px;color:var(--muted,#64748b)}
+.cp-item .cp-go{margin-top:auto;padding-top:6px;font-size:13px;font-weight:800;color:#b45309}
+.cp-disclosure{font-size:14px;font-weight:600;line-height:1.6;margin:10px 0 0}
+.cp-modal{margin:16px 0 4px;padding:14px}
+body.dark .cp-box,body.dark .cp-infeed{background:#1e293b;border-color:#8a6d1f}
+body.dark .cp-item{background:#0f172a;border-color:#475569}body.dark .cp-item span{color:#94a3b8}body.dark .cp-item .cp-go{color:#fbbf24}
+html[data-theme="dark"] .cp-item .cp-go,[data-theme="dark"] .cp-item .cp-go{color:#fbbf24}
+@media(max-width:560px){.cp-grid{grid-template-columns:1fr 1fr}.cp-box,.cp-infeed{padding:14px}}
